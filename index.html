@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="description" content="Cheng yi, first-year PhD student at East China Normal University. 程祎，华东师范大学博士一年级研究生。">
-<title>Cheng yi · East China Normal University</title>
+<title>程祎 · 华东师范大学</title>
 <link rel="canonical" href="https://cheng-saber-yi.github.io/">
 <meta name="author" content="Cheng yi">
 <style>
-:root{--ink:#14253c;--blue:#194cb1;--line:#cbd4e0;--light:#e4e9ef;--sub:#48596f;--paper:#fcfdff;--serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif;--sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+:root{--ink:#14253c;--blue:#194cb1;--line:#cbd4e0;--light:#e4e9ef;--sub:#48596f;--paper:#fff;--serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif;--sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;font:1rem/1.6 var(--sans);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
 html{scroll-padding:1.5rem;scroll-behavior:smooth}
@@ -43,11 +43,54 @@ h1 [lang=zh]{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;letter-s
 .hero-links a{font-weight:500;text-decoration-color:#94add5;text-underline-offset:6px}
 .hero-links a:hover{text-decoration-color:currentColor}
 figure{min-width:0;width:100%;max-width:496px;margin:auto;position:relative}
-#torus{display:block;width:100%;aspect-ratio:1.36;cursor:grab;touch-action:pan-y;user-select:none}
-#torus:active{cursor:grabbing}
-figcaption{gap:13px;justify-content:center;color:#5a6881;font-size:.86rem;flex-wrap:wrap}
-figcaption .math{font-style:italic;font-size:1.02rem}
-#reset{border-bottom:1px solid var(--line);color:var(--blue)}
+#openArt{display:block;cursor:zoom-in;width:100%;line-height:0}
+#painting,#largeArt{width:100%;height:auto;display:block;aspect-ratio:4/3}
+figcaption{gap:12px;justify-content:center;color:var(--sub);font-size:.91rem;margin:14px auto 0;line-height:1.6}
+figcaption [lang=zh]{letter-spacing:.06em}
+#inspect{display:flex;align-items:center;gap:5px;color:var(--blue);padding:4px 0}
+#inspect:hover,#dismiss:hover{text-decoration:underline;text-underline-offset:4px}
+#inspect svg{height:14px;width:14px}
+#reader{box-sizing:border-box;padding:0;border:0;background:white;color:var(--ink);width:min(95vw,1350px);max-width:100%;max-height:94svh;overflow:auto;overscroll-behavior:contain;margin:auto}
+#reader::backdrop{background:rgba(7,18,37,.61)}
+body:has(dialog[open]){overflow:hidden}
+.reader-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:15px 2.5vw;background:white;position:sticky;top:0;z-index:1}
+.reader-head h2{font-size:1.72rem;margin:0}
+#dismiss{display:flex;gap:10px;align-items:center;color:var(--blue);padding:5px;font-size:.93rem}
+#dismiss svg{width:18px;height:18px}
+.reader-main{display:grid;align-items:center;grid-template-columns:minmax(0,1.76fr) minmax(330px,1fr);gap:clamp(20px,3vw,55px);padding:30px clamp(24px,2.6vw,46px) 34px}
+#zoom{display:block;width:100%;cursor:zoom-in}
+.reader-main.is-large{display:block}
+.reader-main.is-large .story{display:none}
+.reader-main.is-large #zoom{cursor:zoom-out}
+#reader:has(.is-large){width:min(96vw,1536px)}
+.lenses{display:flex;flex-wrap:wrap;gap:0 clamp(15px,1.75vw,27px);border-bottom:1px solid var(--line);margin:0 0 22px}
+.lenses button{color:#4a5d75;line-height:1.5;padding:10px 0 11px;border-bottom:2px solid transparent;margin:0 0 -1px;font-size:.94rem}
+.lenses button[aria-pressed=true]{color:var(--blue);border-bottom-color:var(--blue)}
+.lenses button:hover{color:var(--blue)}
+.story h3{font:normal 1.72rem/1.3 var(--serif);letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+.story h3 [lang=zh]{letter-spacing:.02em;font-size:.93em}
+.story p{font-size:1rem;line-height:1.68;text-wrap:pretty;color:#2f445f}
+.story p[lang=zh]{line-height:1.9}
+.story p+p{margin-top:14px}
+.story .equation{font:1.65rem/1.6 var(--serif);color:var(--blue);letter-spacing:.005em;text-align:center;margin:16px auto}
+.equation .integral{font-size:1.4em;line-height:1;vertical-align:-.06em}
+.equation sub{font-size:.53em;vertical-align:-.52em}
+.story .reading{font: .87rem/1.65 var(--sans);margin-top:21px}
+.reading a{text-decoration-color:#9babcb}
+@media(max-width:920px){
+.reader-main{grid-template-columns:1fr;gap:14px;padding:22px 24px 30px}
+.reader-head{padding:10px 17px}
+.reader-head h2{font-size:1.35rem}
+#zoom{max-width:min(540px,54vh);margin:auto}
+.reader-main.is-large #zoom{max-width:none}
+.reader-main.is-large{overflow:auto;padding:14px}
+.reader-main.is-large #largeArt{width:max(790px,100%);max-width:none}
+.story{max-width:610px;margin:auto;width:100%}
+.lenses{gap:0 23px;margin-bottom:16px}
+.story h3{font-size:1.45rem;margin-bottom:12px}
+.story p{font-size:.97rem}
+}
+@media(max-width:390px){.lenses{gap:0 13px}.lenses button{font-size:.84rem}.reader-main{padding-inline:16px}}
 [hidden]{display:none!important}
 
 .position{color:var(--sub);font-size:1.06rem;margin-top:6px}
@@ -95,7 +138,7 @@ li{grid-template-columns:7.6rem 1fr;gap:1rem}
 nav a{display:none} #lang{border:none;padding:10px 0 10px 20px}
 li{display:block} .years{display:block;margin-bottom:3px}.school{font-size:1.26rem}
 }
-@media print{nav,#reset{display:none}.hero{padding:16px 0} .details{padding-top:22px} li{break-inside:avoid}}
+@media print{nav,#inspect,.read-art{display:none}.hero{padding:16px 0} .details{padding-top:22px} li{break-inside:avoid}}
 </style>
 </head>
 <body id="top">
@@ -116,8 +159,15 @@ li{display:block} .years{display:block;margin-bottom:3px}.school{font-size:1.26r
       <div class="hero-links"><a href="mailto:2216824485@qq.com">2216824485@qq.com</a><a href="https://github.com/Cheng-Saber-Yi" rel="me">GitHub</a></div>
     </div>
     <figure>
-      <canvas id="torus" width="1200" height="882" tabindex="0" aria-label="A torus with a trefoil curve. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
-      <figcaption><span lang="en">Trefoil on a torus</span><span lang="zh">环面上的三叶结</span><span class="math">T(2, 3)</span><span aria-hidden="true">·</span><span id="rotate"><span lang="en">Drag to rotate</span><span lang="zh">拖动旋转</span></span><button type="button" id="reset" hidden><span lang="en">Reset view</span><span lang="zh">恢复视角</span></button></figcaption>
+      <button type="button" id="openArt" aria-haspopup="dialog" aria-label="放大插图并阅读画中的数学故事">
+        <img id="painting" width="1448" height="1086" alt="高斯与陈省身的版画像之间，蓝色曲面从旧书中升起。化学反应的螺旋波与离散图分列两侧。" src="curvature-on-the-page.png">
+      </button>
+      <figcaption><span lang="zh">书页上的曲率</span><span lang="en">Curvature on the Page</span><span aria-hidden="true">·</span>
+        <button type="button" id="inspect" aria-haspopup="dialog">
+          <span lang="zh">读图</span><span lang="en">Explore</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>
+        </button>
+      </figcaption>
     </figure>
   </section>
   <div class="details">
@@ -161,6 +211,51 @@ li{display:block} .years{display:block;margin-bottom:3px}.school{font-size:1.26r
     </section>
   </div>
 </main>
+<dialog id="reader" aria-labelledby="readerTitle">
+  <div class="reader-head">
+    <h2 id="readerTitle"><span lang="zh">书页上的曲率</span><span lang="en">Curvature on the Page</span></h2>
+    <button type="button" id="dismiss" autofocus><span lang="zh">关闭</span><span lang="en">Close</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3L17 17M3 17L17 3"/></svg></button>
+  </div>
+  <div class="reader-main" id="layout">
+    <button id="zoom" type="button" aria-pressed="false" aria-label="放大或缩小插图"><img id="largeArt" width="1448" height="1086" alt=""></button>
+    <div class="story">
+      <div class="lenses">
+        <button type="button" aria-pressed="true" aria-controls="history"><span lang="zh">曲率与数学史</span><span lang="en">Curvature</span></button>
+        <button type="button" aria-pressed="false" aria-controls="chemistry"><span lang="zh">反应扩散</span><span lang="en">Diffusion</span></button>
+        <button type="button" aria-pressed="false" aria-controls="coarse"><span lang="zh">粗几何</span><span lang="en">Coarse geometry</span></button>
+      </div>
+      <section id="history">
+        <h3><span lang="zh">从高斯到陈省身</span><span lang="en">From Gauss to Chern</span></h3>
+        <p lang="zh">在曲面上逐点测量弯曲的程度，能数出它有几个洞吗？对闭的连通可定向黎曼曲面 Σ，高斯–博内公式给出了答案。</p>
+        <p lang="en">Can local measurements of curvature tell us how many handles a surface has? For a closed, connected, orientable Riemannian surface Σ, the Gauss–Bonnet theorem gives the answer.</p>
+        <p class="equation"><span class="integral">∫</span><sub>Σ</sub> <i>K</i> d<i>A</i> = 2π χ(Σ)</p>
+        <p lang="zh">无论怎样改变度量，球面的总高斯曲率总是 4π，环面的则总是 0。书页上的两位数学家是高斯和陈省身。</p>
+        <p lang="en">Whatever the metric, the total Gaussian curvature of the sphere is 4π. For the torus it is zero. The two portraits are of Carl Friedrich Gauss and Shiing-Shen Chern.</p>
+        <p lang="zh">我读过陈省身的传记，也读过安德烈·韦伊的《一个数学家的学徒生涯》。两人的名字在这里相遇了。1944 年，陈省身在给出高维高斯–博内公式的内蕴证明时，开篇便回顾了 Allendoerfer 和韦伊此前的工作。</p>
+        <p lang="en">I’ve read a biography of Chern and André Weil’s <i>The Apprenticeship of a Mathematician</i>. Their stories meet in Chern’s 1944 paper. Before presenting his intrinsic proof of the higher-dimensional Gauss–Bonnet formula, Chern discusses the earlier work of Allendoerfer and Weil.</p>
+        <p class="reading"><a href="https://webhomes.maths.ed.ac.uk/~v1ranick/papers/chern7.pdf" target="_blank" rel="noopener noreferrer"><span lang="zh">读陈省身 1944 年的原文 ↗</span><span lang="en">Read Chern’s 1944 paper ↗</span></a></p>
+      </section>
+      <section id="chemistry" hidden>
+        <h3><span lang="zh">从化学竞赛到偏微分方程</span><span lang="en">From chemistry to PDEs</span></h3>
+        <p lang="zh">我对偏微分方程的兴趣，始于高中时的化学竞赛。画面左下角的螺旋波，让人想到一个问题：溶液中某一处的浓度发生变化，这种变化会怎样传到远处？</p>
+        <p lang="en">My interest in partial differential equations began with high school chemistry competitions. The spiral waves in the dish suggest a question. When the concentration changes at one point in a solution, how does that change spread?</p>
+        <p class="equation">∂<sub>t</sub> <i>u</i> = <i>D</i> Δ<i>u</i> + <i>F</i>(<i>u</i>)</p>
+        <p lang="zh">这里的 <i>u</i> 表示多种物质的浓度。扩散项描述物质如何在空间中迁移，反应项描述它们如何在每一点相互转化。在适当的反应机制下，两者共同产生向外传播的螺旋波。</p>
+        <p lang="en">Here <i>u</i> is a vector of concentrations. Diffusion describes how substances move through space, while the reaction term describes their local interactions. With suitable kinetics, the two processes can give rise to rotating spiral waves.</p>
+      </section>
+      <section id="coarse" hidden>
+        <h3><span lang="zh">把视线从一点移向远处</span><span lang="en">Looking at larger scales</span></h3>
+        <p lang="zh">沿着书页向右看，蓝色曲面上的网格逐渐变成了点和边。它把我感兴趣的两个问题画在了一起。</p>
+        <p lang="en">Follow the blue grid across the page. As the surface gives way to vertices and edges, two questions that interest me come into view.</p>
+        <p lang="zh">在 Gromov 的标量曲率问题中，局部的曲率下界能对流形的整体形状施加怎样的限制？</p>
+        <p lang="en">In Gromov’s questions on scalar curvature, what constraints can a local curvature bound impose on the global geometry of a manifold?</p>
+        <p lang="zh">在粗 Baum–Connes 猜想中，如何用空间的大尺度几何来理解 Roe 代数的 <i>K</i> 理论？这里真正值得想象的是一列越来越大的图。图中有限的点和边只是一个提示。</p>
+        <p lang="en">In the coarse Baum–Connes conjecture, what can the large-scale geometry of a space tell us about the <i>K</i>-theory of its Roe algebra? The small graph on the page invites us to imagine an entire sequence of ever larger graphs.</p>
+        <p class="reading"><a href="https://arxiv.org/abs/1908.10612" target="_blank" rel="noopener noreferrer">Gromov ↗</a>　<a href="https://arxiv.org/abs/1012.4150" target="_blank" rel="noopener noreferrer">Willett &amp; Yu ↗</a></p>
+      </section>
+    </div>
+  </div>
+</dialog>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -168,14 +263,17 @@ function language(zh){
   document.documentElement.lang=zh?'zh-CN':'en';
   document.title=zh?'程祎 · 华东师范大学':'Cheng yi · East China Normal University';
   document.querySelector('meta[name="author"]').content=zh?'程祎':'Cheng yi';
-  $('torus').setAttribute('aria-label',zh?'环面上的三叶结。拖动或按方向键旋转，按 Home 键复位。':'A torus with a trefoil curve. Drag or use arrow keys to rotate. Press Home to reset.');
+  $('openArt').setAttribute('aria-label',zh?'放大插图并阅读画中的数学故事':'Enlarge the illustration and explore the mathematics');
+  $('painting').alt=zh?'高斯与陈省身的版画像之间，蓝色曲面从旧书中升起。化学反应的螺旋波与离散图分列两侧。':'A blue surface rises from a book between portraits of Gauss and Chern, linking chemical spiral waves to a discrete graph.';
+  $('largeArt').alt=$('painting').alt;
+  $('zoom').setAttribute('aria-label',zh?'放大或缩小插图':'Toggle enlarged view');
   document.querySelector('nav').setAttribute('aria-label',zh?'导航':'Navigation');
 }
 $('lang').addEventListener('click',()=>{
   const zh=document.documentElement.lang==='en';language(zh);
   try{localStorage.setItem('chengyi-lang',zh?'zh':'en')}catch{}
 });
-try{language(localStorage.getItem('chengyi-lang')==='zh')}catch{}
+try{language(localStorage.getItem('chengyi-lang')!=='en')}catch{language(true)}
 const {PI,cos,sin,hypot}=Math,TAU=2*PI;
 function sketch(id,draw){
   const el=$(id),c=el.getContext('2d');
@@ -194,84 +292,35 @@ sketch('mark',(c,line)=>{
     line(t=>[17.8*cos(TAU*t),7.7*sin(TAU*t)]);
   }
 });
-// A ring torus of radii 2 and 1, with the (2,3) curve winding on its surface.
-const surface=$('torus'), ctx=surface.getContext('2d');
-const initial=[.77,-.43,-.7];
-let [elev,roll,spin]=initial, drag=null, scheduled=false;
-function render(fast){
-  const W=surface.width,H=surface.height;
-  ctx.clearRect(0,0,W,H);
-  const s=sin(elev),c=cos(elev),a=cos(roll),b=sin(roll);
-  const scale=Math.min(W*.465/(2*hypot(a,b*s)+1),H*.446/(2*hypot(b,a*s)+1));
-  const N=fast?96:192, M=fast?32:64;
-  function point(u,v,offset=1){
-    const U=u+spin,x=cos(U),y=sin(U),p=cos(v),q=sin(v),
-      r=2+offset*p, X=r*x,Y=r*y*s-offset*q*c,Z=r*y*c+offset*q*s,
-      h=p*y*s-q*c, nx=a*x*p-b*h,ny=b*x*p+a*h,nz=p*y*c+q*s;
-    return [W/2+scale*(a*X-b*Y),H/2+scale*(b*X+a*Y),Z,nz,nx,ny,p]
-  }
-  const pts=Array.from({length:N},(_,i)=>Array.from({length:M},(_,j)=>point(i*TAU/N,j*TAU/M)));
-  const pieces=[],step=fast?1:2;
-  for(let i=0;i<N;i++){
-    const A=pts[i],B=pts[(i+1)%N];
-    for(let j=0;j<M;j++){
-      const k=(j+1)%M,P=A[j],Q=B[j],R=B[k],S=A[k];
-      const z=(P[3]+R[3])*.5;
-      if(z<-.038)continue;
-      const diffuse=.42*(P[4]+R[4])*.5+.82*(P[5]+R[5])*.5-.33*z;
-      let shade=Math.max(0,Math.min(1,.24+diffuse*.30+.16*(1-z)+.20*Math.max(0,-P[6])));
-      const ink='rgb('+[Math.round(249-169*shade),Math.round(252-128*shade),Math.round(255-35*shade)].join(',')+')';
-      pieces.push({dep:(P[2]+R[2])*.5,P,Q,R,S,i,j,ink,shade})
-    }
-    for(let k=0;k<2;k++){
-      let t=i*TAU/N,v=t*1.5+PI*k+.35, d=TAU/N;
-      const P=point(t,v,1.008),Q=point(t+d,v+1.5*d,1.008);
-      if(P[3]+Q[3]>-.012)pieces.push({dep:(P[2]+Q[2])*.5+.115,P,Q,curve:true})
-    }
-  }
-  pieces.sort((x,y)=>x.dep-y.dep);
-  ctx.lineJoin='round';ctx.lineCap='round';
-  for(const item of pieces){
-    const {P,Q,R,S,ink,i,j,curve}=item;
-    if(curve){
-      ctx.beginPath();ctx.moveTo(P[0],P[1]);ctx.lineTo(Q[0],Q[1]);ctx.lineWidth=W*.007;ctx.strokeStyle='#123eaa';ctx.stroke();continue
-    }
-    ctx.beginPath();ctx.moveTo(P[0],P[1]);ctx.lineTo(Q[0],Q[1]);ctx.lineTo(R[0],R[1]);ctx.lineTo(S[0],S[1]);ctx.closePath();
-    ctx.fillStyle=ink;ctx.fill();ctx.lineWidth=1.18;ctx.strokeStyle=ink;ctx.stroke();
-    ctx.strokeStyle='rgba(17,65,159,'+(.65+.29*item.shade)+')';
-    if(i%step===0){ctx.beginPath();ctx.moveTo(P[0],P[1]);ctx.lineTo(S[0],S[1]);ctx.lineWidth=1.35;ctx.stroke()}
-    if(j%step===0){ctx.beginPath();ctx.moveTo(P[0],P[1]);ctx.lineTo(Q[0],Q[1]);ctx.lineWidth=1.18;ctx.stroke()}
+
+const reader=$('reader'),buttons=[...document.querySelectorAll('.lenses button')];
+function choose(btn){
+  for(const b of buttons){
+    const active=b===btn;
+    b.setAttribute('aria-pressed',String(active));
+    $(b.getAttribute('aria-controls')).hidden=!active;
   }
 }
-function schedule(){
-  if(scheduled)return;
-  scheduled=true;requestAnimationFrame(()=>{scheduled=false;render(!!drag)});
+for(const btn of buttons) btn.addEventListener('click',()=>choose(btn));
+function openReader(){
+  $('largeArt').src=$('painting').src;
+  $('layout').classList.remove('is-large');
+  $('zoom').setAttribute('aria-pressed','false');
+  choose(buttons[0]);
+  reader.showModal();
+  reader.scrollTop=0;
 }
-function changed(){
-  $('reset').hidden=false;$('rotate').hidden=true;schedule();
-}
-function resetView(){
-  [elev,roll,spin]=initial;drag=null;$('reset').hidden=true;$('rotate').hidden=false;schedule()
-}
-$('reset').onclick=()=>{resetView();surface.focus({preventScroll:true})};
-surface.addEventListener('pointerdown',e=>{
-  if(e.button!==0||drag)return;
-  surface.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:elev,b:spin,r:roll};
+$('zoom').onclick=()=>{
+  const big=$('layout').classList.toggle('is-large');
+  $('zoom').setAttribute('aria-pressed',String(big));
+  reader.scrollTop=0;
+};
+$('openArt').onclick=$('inspect').onclick=openReader;
+$('dismiss').onclick=()=>reader.close();
+reader.addEventListener('click',e=>{
+  const b=reader.getBoundingClientRect();
+  if(e.target===reader && (e.clientX<b.left || e.clientY<b.top || e.clientX>b.right || e.clientY>b.bottom)) reader.close();
 });
-surface.addEventListener('pointermove',e=>{
-  if(!drag||e.pointerId!==drag.id)return;
-  let dx=(e.clientX-drag.x)/surface.clientWidth,dy=(e.clientY-drag.y)/surface.clientWidth;
-  elev=drag.a-4*dy;spin=drag.b+5*dx;roll=drag.r+.5*dx;changed()
-});
-for(const evt of ['pointerup','pointercancel','lostpointercapture']){
-  surface.addEventListener(evt,e=>{if(drag&&e.pointerId===drag.id){drag=null;schedule()}})
-}
-surface.addEventListener('keydown',e=>{
-  if(e.key==='Home'){e.preventDefault();resetView();return}
-  const turn={ArrowLeft:[0,-.18],ArrowRight:[0,.18],ArrowUp:[.13,0],ArrowDown:[-.13,0]}[e.key];
-  if(turn){e.preventDefault();elev+=turn[0];spin+=turn[1];changed()}
-});
-render(false);
 </script>
 </body>
 </html>
