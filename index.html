@@ -45,54 +45,129 @@ h1 [lang=zh]{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;letter-s
 .hero-links a:hover{text-decoration-color:currentColor}
 figure{min-width:0;width:100%;max-width:496px;margin:auto;position:relative}
 #openArt{display:block;cursor:zoom-in;width:100%;line-height:0}
-#painting,#largeArt{width:100%;height:auto;display:block;aspect-ratio:4/3}
-figcaption{gap:12px;justify-content:center;color:var(--sub);font-size:.91rem;margin:14px auto 0;line-height:1.6}
-figcaption [lang=zh]{letter-spacing:.06em}
-#inspect{display:flex;align-items:center;gap:5px;color:var(--blue);padding:4px 0}
-#inspect:hover,#dismiss:hover{text-decoration:underline;text-underline-offset:4px}
-#inspect svg{height:14px;width:14px}
-#reader{box-sizing:border-box;padding:0;border:0;background:white;color:var(--ink);width:min(95vw,1350px);max-width:100%;max-height:94svh;overflow:auto;overscroll-behavior:contain;margin:auto}
-#reader::backdrop{background:rgba(7,18,37,.61)}
-body:has(dialog[open]){overflow:hidden}
-.reader-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:15px 2.5vw;background:white;position:sticky;top:0;z-index:1}
-.reader-head h2{font-size:1.72rem;margin:0}
-#dismiss{display:flex;gap:10px;align-items:center;color:var(--blue);padding:5px;font-size:.93rem}
-#dismiss svg{width:18px;height:18px}
-.reader-main{display:grid;align-items:center;grid-template-columns:minmax(0,1.76fr) minmax(330px,1fr);gap:clamp(20px,3vw,55px);padding:30px clamp(24px,2.6vw,46px) 34px}
-#zoom{display:block;width:100%;cursor:zoom-in}
-.reader-main.is-large{display:block}
-.reader-main.is-large .story{display:none}
-.reader-main.is-large #zoom{cursor:zoom-out}
-#reader:has(.is-large){width:min(96vw,1536px)}
-.lenses{display:flex;flex-wrap:wrap;gap:0 clamp(15px,1.75vw,27px);border-bottom:1px solid var(--line);margin:0 0 22px}
-.lenses button{color:#4a5d75;line-height:1.5;padding:10px 0 11px;border-bottom:2px solid transparent;margin:0 0 -1px;font-size:.94rem}
-.lenses button[aria-pressed=true]{color:var(--blue);border-bottom-color:var(--blue)}
-.lenses button:hover{color:var(--blue)}
-.story h3{font:normal 1.72rem/1.3 var(--serif);letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
-.story h3 [lang=zh]{letter-spacing:.02em;font-size:.93em}
-.story p{font-size:1rem;line-height:1.68;text-wrap:pretty;color:#2f445f}
-.story p[lang=zh]{line-height:1.9}
-.story p+p{margin-top:14px}
-.story .equation{font:1.65rem/1.6 var(--serif);color:var(--blue);letter-spacing:.005em;text-align:center;margin:16px auto}
-.equation .integral{font-size:1.4em;line-height:1;vertical-align:-.06em}
-.equation sub{font-size:.53em;vertical-align:-.52em}
-.story .reading{font: .87rem/1.65 var(--sans);margin-top:21px}
-.reading a{text-decoration-color:#9babcb}
-@media(max-width:920px){
-.reader-main{grid-template-columns:1fr;gap:14px;padding:22px 24px 30px}
-.reader-head{padding:10px 17px}
-.reader-head h2{font-size:1.35rem}
-#zoom{max-width:min(540px,54vh);margin:auto}
-.reader-main.is-large #zoom{max-width:none}
-.reader-main.is-large{overflow:auto;padding:14px}
-.reader-main.is-large #largeArt{width:max(790px,100%);max-width:none}
-.story{max-width:610px;margin:auto;width:100%}
-.lenses{gap:0 23px;margin-bottom:16px}
-.story h3{font-size:1.45rem;margin-bottom:12px}
-.story p{font-size:.97rem}
-}
-@media(max-width:390px){.lenses{gap:0 13px}.lenses button{font-size:.84rem}.reader-main{padding-inline:16px}}
 [hidden]{display:none!important}
+body:has(dialog[open]){overflow:hidden}
+#painting{width:100%;height:auto;display:block;aspect-ratio:4/3}
+.hero figcaption{flex-wrap:wrap;gap:3px 12px;justify-content:center;color:var(--sub);font-size:.91rem;margin:11px auto 0;line-height:1.55}
+.hero figcaption [lang=zh]{letter-spacing:.06em}
+#inspect{display:flex;align-items:center;gap:5px;color:var(--blue);padding:6px 0}
+#inspect:hover{text-decoration:underline;text-underline-offset:4px}
+#inspect svg{height:16px;width:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.ferry{--ink:#152f41;--paper:#f6f1e7;--red:#a8331c;--type:"Songti SC","STSong","Noto Serif CJK SC","SimSun",Georgia,serif;color:var(--ink);font:1rem/1.6 var(--type);border:0;overscroll-behavior:contain;margin:auto;background:var(--paper);padding:0}
+html[lang=en] .ferry{--type:Georgia,"Times New Roman",serif}
+#reader{background:linear-gradient(105deg,#fff9edaa,transparent 55%,#dcd5bf49),var(--paper);width:fit-content;max-width:98vw;max-height:98vh;max-height:98svh;overflow:auto}
+#reader::backdrop{background:#081623c4}
+.ferry button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;line-height:1.4;min-height:42px;transition:background .18s,color .18s}
+.ferry button:hover{color:var(--red)}
+.ferry button:disabled{cursor:default;opacity:.4}
+.ferry button:focus-visible{outline:solid 2px var(--red);outline-offset:3px}
+.ferry button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.ferry-inner{display:grid;justify-items:center;gap:14px;overflow:hidden;padding:13px clamp(12px,2vw,26px) 17px}
+.ferry-top,.head-actions,.tools,.pair-modes{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.ferry-top{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:10px 24px}
+#readerTitle{display:flex;align-items:center;gap:14px;font:600 1.7rem/1.2 var(--type);margin:0;letter-spacing:.04em}
+#readerTitle small{font-size:.9rem;font-weight:400;letter-spacing:.15em;border-left:1px solid #ab9c86;padding-left:15px}
+html[lang=en] #readerTitle{font-size:1.36rem;letter-spacing:0}
+html[lang=en] #readerTitle small{display:none}
+.head-actions{gap:14px}
+.pair-modes{justify-content:flex-end;gap:20px}
+#explore,.pair-modes button,#readerLang,#guideLang{font-size:1rem}
+#explore{color:var(--red)}
+#explore[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
+#readerLang{border-left:1px solid #beb39f;min-height:auto;padding:3px 0 3px 18px}
+#readerLang,#guideLang{font:500 .92rem/1.4 var(--sans);color:var(--blue)}
+#dismiss{width:38px}
+#stage{width:min(90vw,max(620px,calc((100svh - 216px)*1.333)),1220px);aspect-ratio:4/3;position:relative}
+.sheet{position:relative;isolation:isolate;width:100%;aspect-ratio:4/3;box-shadow:0 0 0 1px #47352618,0 4px 9px #271c0a16,0 12px 25px #3629130f;user-select:none}
+.sheet img{width:100%;height:100%;display:block;object-fit:contain;-webkit-user-drag:none}
+.sheet.turn{transform:rotate(180deg)}
+.seal{display:block;position:absolute;width:6.05%;height:auto;aspect-ratio:1;right:2.25%;bottom:4%;transform:rotate(-4deg);color:#bc361d;filter:drop-shadow(0 .5px .2px #54180436);pointer-events:none}
+.seal.opposite{inset:4% auto auto 2.25%;transform:rotate(176deg)}
+#controls{text-align:center;display:grid;justify-items:center;gap:9px;max-width:88vw}
+#controls p,#legend{font-size:1rem;text-wrap:balance}
+.tools{justify-content:center;gap:12px}
+.tools .action{background:#f9f5ea;border:1px solid #9b9e98;border-radius:3px;padding:9px 21px;font-size:1.05rem;white-space:nowrap}
+.tools .action:hover{background:#efe6d7}
+#stamp,#walk{border-color:var(--red);background:var(--red);color:#fffaf0}
+#stamp:not(:disabled):hover,#walk:hover{background:#86240f}
+#clear{margin-left:4px;padding:0 6px}
+#compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(90vw,calc((100svh - 215px)*2.6),1900px);gap:2vw}
+#compare figure{margin:0;max-width:none}
+#compare figcaption{margin:0;display:block;text-align:center;font-size:1rem;padding-top:12px}
+#legend{max-width:min(80vw,34em);text-align:center}
+#legend i{display:block;font:italic 1.25rem Georgia,serif;letter-spacing:.12em;margin-top:4px}
+.ferry .dot{position:absolute;transform:translate(-50%,-50%);width:clamp(30px,4vw,42px);min-height:0;aspect-ratio:1;padding:0;border-radius:50%;touch-action:manipulation}
+.dot:before{content:'';width:12px;height:12px;border:2px solid #fff4d6;box-shadow:0 0 0 1px #8d2618,0 0 0 5px #ffefc63d,0 2px 6px #0d254a85;border-radius:50%;background:#ba3d24;transition:transform .18s}
+.dot:focus-visible:before,.dot:hover:before{transform:scale(1.3);background:#e03f16}
+#guide{width:min(92vw,570px);max-width:96vw;box-shadow:0 14px 54px #091b2b52;max-height:94vh;max-height:94dvh;overflow:auto}
+#guide::backdrop{background:#0b2135ad;backdrop-filter:blur(3px)}
+#guide article{display:flex;flex-direction:column}
+#window{position:relative;aspect-ratio:2.08;overflow:hidden;width:100%;margin:0;background:#102c45}
+#window.turn{transform:rotate(180deg)}
+#lens{display:block;position:absolute}
+#detail{display:block;width:100%;height:auto}
+.description{padding:13px clamp(19px,5.5vw,30px) 10px}
+.story-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#kind{font-size:.9rem;letter-spacing:.03em;color:var(--red);font-weight:500}
+#subject{font:600 1.65rem/1.36 var(--type);margin:2px 0 11px;letter-spacing:.02em}
+#words{font-size:1.07rem;line-height:1.85;min-height:5.45em;text-wrap:pretty}
+html[lang=en] #words{font-size:1.12rem;line-height:1.58}
+html[lang=en] #subject,html[lang=en] #kind{letter-spacing:0}
+#guide nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px clamp(19px,5.5vw,30px) 10px;padding-top:6px;border-top:1px solid #c9bda9}
+#count{font:italic 17px Georgia,serif}
+#guide nav button{padding:4px 0;font-size:16px}
+#close{position:absolute;right:12px;top:12px;background:var(--paper);border-radius:50%;width:38px;min-height:38px;box-shadow:0 2px 9px #1227;padding:0}
+#close:hover{background:white}
+@media(max-aspect-ratio:5/4){
+ #compare{grid-template-columns:1fr;width:min(89vw,max(320px,calc((100svh - 273px)*.66)));gap:12px}
+ #compare figcaption{padding-top:5px}
+}
+@media(max-width:890px),(max-height:750px){
+ #readerTitle small{display:none}
+ #readerTitle{font-size:1.5rem}
+ .ferry-top{gap:6px 14px}
+ .pair-modes{gap:13px}
+ .head-actions{gap:6px}
+ #readerLang{padding-left:12px}
+}
+@media(max-width:720px),(max-height:665px){
+ .ferry-top{grid-template-columns:1fr auto}
+ .pair-modes{grid-area:2 / 1 / 3 / 3;justify-content:center;gap:26px;border-top:1px solid #c9bda9}
+ #readerLang{border:none;padding:0 4px;min-height:40px}
+ .ferry-inner{padding-top:6px;gap:9px}
+ #stage{width:min(90vw,max(395px,calc((100svh - 245px)*1.333)))}
+ .tools{gap:8px}
+ .tools .action{padding:7px clamp(10px,3vw,18px);font-size:1rem}
+ #clear{padding:0 2px;margin:0}
+ #legend,#controls p{font-size:.96rem}
+ #kind{font-size:14px}#subject{font-size:23px}
+ #words,html[lang=en] #words{font-size:16px;line-height:1.72}
+ .dot:before{height:9px;width:9px;box-shadow:0 0 0 1px #8d2618,0 0 0 3px #ffefc63d}
+ #guide .description{padding-top:7px}
+}
+@media(max-width:480px){
+ .ferry-inner{max-width:97vw;padding-inline:3vw}
+ html[lang=en] #readerTitle{font-size:1.12rem}
+ .tools{flex-wrap:wrap}
+ #readerTitle{font-size:1.38rem}
+ #dismiss{width:32px}
+ #compare{max-width:90vw}
+ #caption,#guideHint{max-width:84vw}
+ .ferry .dot{width:27px}
+ html[lang=en] .tools svg{display:none}
+ html[lang=en] .tools .action{padding-inline:12px}
+}
+@media(max-height:540px) and (min-aspect-ratio:3/2){
+ .ferry-inner{gap:4px;padding:3px 12px 7px}
+ .ferry-top{grid-template-columns:1fr auto auto}
+ .pair-modes{grid-area:auto;border:none;gap:12px}
+ #stage{width:calc((100svh - 145px)*1.333);min-width:220px}
+ #controls{gap:3px}#readerTitle,html[lang=en] #readerTitle{font-size:18px}
+ .tools .action,#clear{min-height:34px;padding:4px 13px}
+ #compare{width:min(91vw,max(460px,calc((100svh - 171px)*2.60)))}
+ #compare figcaption{padding-top:3px}
+ #guide{width:min(94vw,840px)}#guide article{display:grid;grid-template-columns:43% 57%;align-content:center;align-items:center}#guide nav{grid-column:1/-1}#close{top:5px;left:5px;right:auto}.description{padding:10px 20px 6px}#subject{font-size:21px}#words,html[lang=en] #words{font-size:16px;line-height:1.55}
+}
 
 .position{color:var(--sub);font-size:1.06rem;margin-top:6px}
 .hero-links{margin-top:30px;row-gap:16px}
@@ -160,14 +235,11 @@ li{display:block} .years{display:block;margin-bottom:3px}.school{font-size:1.26r
       <div class="hero-links"><a href="mailto:2216824485@qq.com">2216824485@qq.com</a><a href="https://github.com/Cheng-Saber-Yi" rel="me">GitHub</a></div>
     </div>
     <figure>
-      <button type="button" id="openArt" aria-haspopup="dialog" aria-label="放大插图并阅读画中的数学故事">
-        <img id="painting" width="1448" height="1086" alt="高斯与陈省身的版画像之间，蓝色曲面从旧书中升起。化学反应的螺旋波与离散图分列两侧。" src="curvature-on-the-page.png">
+      <button type="button" id="openArt" aria-haspopup="dialog" aria-label="打开互动版画《千宝渡》">
+        <img id="painting" width="1448" height="1086" alt="少年在船上读书，水中的倒影正在讲课。" src="qianbao-ferry.png">
       </button>
-      <figcaption><span lang="zh">书页上的曲率</span><span lang="en">Curvature on the Page</span><span aria-hidden="true">·</span>
-        <button type="button" id="inspect" aria-haspopup="dialog">
-          <span lang="zh">读图</span><span lang="en">Explore</span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>
-        </button>
+      <figcaption><span lang="zh">千宝渡</span><span lang="en">Thousand Treasures Ferry</span><span aria-hidden="true">·</span>
+        <button type="button" id="inspect" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M6.5 10l3.5-3 3.5 3-3.5 3z"/></svg><span lang="zh">寻宝</span><span lang="en">Find stories</span></button>
       </figcaption>
     </figure>
   </section>
@@ -212,69 +284,56 @@ li{display:block} .years{display:block;margin-bottom:3px}.school{font-size:1.26r
     </section>
   </div>
 </main>
-<dialog id="reader" aria-labelledby="readerTitle">
-  <div class="reader-head">
-    <h2 id="readerTitle"><span lang="zh">书页上的曲率</span><span lang="en">Curvature on the Page</span></h2>
-    <button type="button" id="dismiss" autofocus><span lang="zh">关闭</span><span lang="en">Close</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3L17 17M3 17L17 3"/></svg></button>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="fish" viewBox="0 0 80 80">
+<path fill="currentColor" d="M3 4L19 3L21 4L25 2L76 3L78 26L76 29L78 31L77 76L62 77L56 76L45 78L3 77L2 47L4 44L2 34Z"/>
+<g stroke="#f9e5c9" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M7 6L72 7L73 71L48 72M44 72L7 73L6 18M6 14L7 6"/>
+<path d="M15 22Q21 15 31 18T49 18T63 16M14 62Q25 55 35 59T53 60T65 56"/>
+<path stroke-width="3.6" d="M14 40Q25 22 51 38L65 29L62 40L65 50L51 42Q28 58 14 40ZM32 31Q26 40 33 48"/>
+<path d="M39 37L43 40L39 44M32 29L44 27L46 33M32 51L43 53L46 48"/>
+</g><circle fill="#f9e5c9" cx="23" cy="39" r="2.2"/>
+</symbol></defs></svg>
+<dialog id="reader" class="ferry" aria-labelledby="readerTitle">
+ <div class="ferry-inner">
+  <div class="ferry-top">
+   <h2 id="readerTitle"><span lang="zh">千宝渡</span><span lang="en">Thousand Treasures Ferry</span><small lang="zh">一江两读</small></h2>
+   <div class="pair-modes">
+    <button id="explore" aria-pressed="false" aria-controls="print"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M6.5 10l3.5-3 3.5 3-3.5 3z"/></svg><span></span></button>
+    <button id="both" aria-expanded="false" aria-controls="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="8" height="14"/><rect x="14" y="5" width="8" height="14"/></svg><span></span></button>
+   </div>
+   <div class="head-actions"><button id="readerLang" class="switch">English</button>
+   <button type="button" id="dismiss" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
   </div>
-  <div class="reader-main" id="layout">
-    <button id="zoom" type="button" aria-pressed="false" aria-label="放大或缩小插图"><img id="largeArt" width="1448" height="1086" alt=""></button>
-    <div class="story">
-      <div class="lenses">
-        <button type="button" aria-pressed="true" aria-controls="history"><span lang="zh">曲率与数学史</span><span lang="en">Curvature</span></button>
-        <button type="button" aria-pressed="false" aria-controls="chemistry"><span lang="zh">反应扩散</span><span lang="en">Diffusion</span></button>
-        <button type="button" aria-pressed="false" aria-controls="coarse"><span lang="zh">粗几何</span><span lang="en">Coarse geometry</span></button>
-      </div>
-      <section id="history">
-        <h3><span lang="zh">从高斯到陈省身</span><span lang="en">From Gauss to Chern</span></h3>
-        <p lang="zh">在曲面上逐点测量弯曲的程度，能数出它有几个洞吗？对闭的连通可定向黎曼曲面 Σ，高斯–博内公式给出了答案。</p>
-        <p lang="en">Can local measurements of curvature tell us how many handles a surface has? For a closed, connected, orientable Riemannian surface Σ, the Gauss–Bonnet theorem gives the answer.</p>
-        <p class="equation"><span class="integral">∫</span><sub>Σ</sub> <i>K</i> d<i>A</i> = 2π χ(Σ)</p>
-        <p lang="zh">无论怎样改变度量，球面的总高斯曲率总是 4π，环面的则总是 0。书页上的两位数学家是高斯和陈省身。</p>
-        <p lang="en">Whatever the metric, the total Gaussian curvature of the sphere is 4π. For the torus it is zero. The two portraits are of Carl Friedrich Gauss and Shiing-Shen Chern.</p>
-        <p lang="zh">我读过陈省身的传记，也读过安德烈·韦伊的《一个数学家的学徒生涯》。两人的名字在这里相遇了。1944 年，陈省身在给出高维高斯–博内公式的内蕴证明时，开篇便回顾了 Allendoerfer 和韦伊此前的工作。</p>
-        <p lang="en">I’ve read a biography of Chern and André Weil’s <i>The Apprenticeship of a Mathematician</i>. Their stories meet in Chern’s 1944 paper. Before presenting his intrinsic proof of the higher-dimensional Gauss–Bonnet formula, Chern discusses the earlier work of Allendoerfer and Weil.</p>
-        <p class="reading"><a href="https://webhomes.maths.ed.ac.uk/~v1ranick/papers/chern7.pdf" target="_blank" rel="noopener noreferrer"><span lang="zh">读陈省身 1944 年的原文 ↗</span><span lang="en">Read Chern’s 1944 paper ↗</span></a></p>
-      </section>
-      <section id="chemistry" hidden>
-        <h3><span lang="zh">从化学竞赛到偏微分方程</span><span lang="en">From chemistry to PDEs</span></h3>
-        <p lang="zh">我对偏微分方程的兴趣，始于高中时的化学竞赛。画面左下角的螺旋波，让人想到一个问题：溶液中某一处的浓度发生变化，这种变化会怎样传到远处？</p>
-        <p lang="en">My interest in partial differential equations began with high school chemistry competitions. The spiral waves in the dish suggest a question. When the concentration changes at one point in a solution, how does that change spread?</p>
-        <p class="equation">∂<sub>t</sub> <i>u</i> = <i>D</i> Δ<i>u</i> + <i>F</i>(<i>u</i>)</p>
-        <p lang="zh">这里的 <i>u</i> 表示多种物质的浓度。扩散项描述物质如何在空间中迁移，反应项描述它们如何在每一点相互转化。在适当的反应机制下，两者共同产生向外传播的螺旋波。</p>
-        <p lang="en">Here <i>u</i> is a vector of concentrations. Diffusion describes how substances move through space, while the reaction term describes their local interactions. With suitable kinetics, the two processes can give rise to rotating spiral waves.</p>
-      </section>
-      <section id="coarse" hidden>
-        <h3><span lang="zh">把视线从一点移向远处</span><span lang="en">Looking at larger scales</span></h3>
-        <p lang="zh">沿着书页向右看，蓝色曲面上的网格逐渐变成了点和边。它把我感兴趣的两个问题画在了一起。</p>
-        <p lang="en">Follow the blue grid across the page. As the surface gives way to vertices and edges, two questions that interest me come into view.</p>
-        <p lang="zh">在 Gromov 的标量曲率问题中，局部的曲率下界能对流形的整体形状施加怎样的限制？</p>
-        <p lang="en">In Gromov’s questions on scalar curvature, what constraints can a local curvature bound impose on the global geometry of a manifold?</p>
-        <p lang="zh">在粗 Baum–Connes 猜想中，如何用空间的大尺度几何来理解 Roe 代数的 <i>K</i> 理论？这里真正值得想象的是一列越来越大的图。图中有限的点和边只是一个提示。</p>
-        <p lang="en">In the coarse Baum–Connes conjecture, what can the large-scale geometry of a space tell us about the <i>K</i>-theory of its Roe algebra? The small graph on the page invites us to imagine an entire sequence of ever larger graphs.</p>
-        <p class="reading"><a href="https://arxiv.org/abs/1908.10612" target="_blank" rel="noopener noreferrer">Gromov ↗</a>　<a href="https://arxiv.org/abs/1012.4150" target="_blank" rel="noopener noreferrer">Willett &amp; Yu ↗</a></p>
-      </section>
-    </div>
+  <section id="stage"><div id="print" class="sheet"><img id="art" width="1448" height="1086" alt=""></div></section>
+  <section id="compare" hidden></section>
+  <div id="controls">
+   <div class="tools">
+    <button id="turn" class="action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 15-4M20 12a8 8 0 0 1-15 4"/><rect x="9" y="8" width="6" height="8" transform="rotate(32 12 12)"/></svg><span lang="zh">转半圈</span><span lang="en">Half turn</span></button>
+    <button id="stamp" class="action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16v-3c0-1 1-2 3-2h1l-.7-5A3.6 3.6 0 0 1 12 2a3.6 3.6 0 0 1 3.7 4l-.7 5h1c2 0 3 1 3 2v3ZM4 20h16"/></svg><span lang="zh">钤鱼印</span><span lang="en">Stamp</span></button>
+    <button id="walk" class="action" hidden><span lang="zh">从头读起</span><span lang="en">Read all 14</span></button>
+    <button id="clear" disabled><span lang="zh">重来</span><span lang="en">Reset</span></button>
+   </div>
+   <p id="guideHint" hidden><span lang="zh">点一处朱红，近看画里的故事。</span><span lang="en">Choose a red dot to read its story.</span></p>
+   <p id="caption" role="status"></p>
   </div>
+  <div id="legend" hidden><span lang="zh">同一幅画，同一方印。换个次序，鱼就游到了对岸。</span><span lang="en">Same print, same seal. Reverse the order and the fish swims to the other bank.</span><i>UV ≠ VU</i></div>
+ </div>
+</dialog>
+<dialog id="guide" class="ferry" aria-labelledby="subject">
+ <article>
+  <div id="window"><div id="lens"><img id="detail" alt=""></div></div>
+  <div class="description">
+    <div class="story-top"><div id="kind"></div><button class="switch" id="guideLang">English</button></div>
+    <div aria-live="polite" aria-atomic="true"><h2 id="subject"></h2><p id="words"></p></div>
+  </div>
+  <nav id="storyNav"><button id="prev"><span lang="zh">上一处</span><span lang="en">Previous</span></button><span id="count"></span><button id="next"><span lang="zh">下一处</span><span lang="en">Next</span></button></nav>
+  <button id="close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+ </article>
 </dialog>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
-function language(zh){
-  document.documentElement.lang=zh?'zh-CN':'en';
-  document.title=zh?'程祎 · 华东师范大学':'Cheng yi · East China Normal University';
-  document.querySelector('meta[name="author"]').content=zh?'程祎':'Cheng yi';
-  $('openArt').setAttribute('aria-label',zh?'放大插图并阅读画中的数学故事':'Enlarge the illustration and explore the mathematics');
-  $('painting').alt=zh?'高斯与陈省身的版画像之间，蓝色曲面从旧书中升起。化学反应的螺旋波与离散图分列两侧。':'A blue surface rises from a book between portraits of Gauss and Chern, linking chemical spiral waves to a discrete graph.';
-  $('largeArt').alt=$('painting').alt;
-  $('zoom').setAttribute('aria-label',zh?'放大或缩小插图':'Toggle enlarged view');
-  document.querySelector('nav').setAttribute('aria-label',zh?'导航':'Navigation');
-}
-$('lang').addEventListener('click',()=>{
-  const zh=document.documentElement.lang==='en';language(zh);
-  try{localStorage.setItem('chengyi-lang',zh?'zh':'en')}catch{}
-});
-try{language(localStorage.getItem('chengyi-lang')!=='en')}catch{language(true)}
 const {PI,cos,sin,hypot}=Math,TAU=2*PI;
 function sketch(id,draw){
   const el=$(id),c=el.getContext('2d');
@@ -294,34 +353,182 @@ sketch('mark',(c,line)=>{
   }
 });
 
-const reader=$('reader'),buttons=[...document.querySelectorAll('.lenses button')];
-function choose(btn){
-  for(const b of buttons){
-    const active=b===btn;
-    b.setAttribute('aria-pressed',String(active));
-    $(b.getAttribute('aria-controls')).hidden=!active;
-  }
+const secrets=[
+ // marker coordinates, view centre and width in the landscape, name, theme, vignette, rotation
+ [561,419,638,414,629,'向小说借一条河','网络小说 · 千宝河','借一条千宝河，一句芜湖话和一碗虾籽面。<br>题可以慢慢想，面得趁热吃。'],
+ [778,96,737,126,605,'水上的书页','千宝河 · 地域','我得先捞那几页纸。<br>玉在水里多泡一会儿没事，纸上的字可等不了。'],
+ [207,365,156,354,397,'那条辅助线','数学史','我读数学家的传记，有时就想打听一点小事。<br>譬如，那条辅助线，他是怎么想到的？'],
+ [422,119,408,99,405,'祈祷','宗教 · 神学','我有点好奇，平日在外头说普通话的人，独自祈祷的时候，会不会说起家乡话？'],
+ [949,245,915,211,360,'两根树枝','粗几何 · PGL₂ 的 Bruhat–Tits 树','两根枝梢眼看就要碰到了。<br>蚂蚁从这头爬到那头，兴许还得先爬回树干。'],
+ [1113,102,1177,124,525,'从芜湖到上海','芜湖 · 上海','我在芜湖读高中，后来到上海读大学。<br>在这张画里，过一座桥就到了。'],
+ [1302,224,1291,211,375,'听口音','方言 · 语言学','隔壁桌聊的什么，我没听清。<br>听口音，倒像是遇到了老乡。'],
+ [1273,413,1278,386,382,'菜单还没画','地方风物 · 美食','我点一碗虾籽面。你也点一样家乡的小吃，咱俩换着尝尝。<br>菜单还没画，点什么都行。'],
+ [707,291,716,291,339,'一方鱼印','算子代数 · 非交换几何','先盖章，再把画转半圈，鱼在左上角。<br>先把画转半圈，再盖章，鱼在右下角。'],
+ [996,585,918,571,397,'零号泊位','指标理论','泊位从零号排起，没有尽头，也没有空位。<br>每条船都往大一号的泊位挪一挪，零号就空出来了。'],
+ [1221,674,1219,682,461,'还没搅匀','化学竞赛 · 偏微分方程','一滴试剂落进烧杯，还没搅匀，反应就开始了。<br>我喜欢上偏微分方程，还得从高中学化学说起。'],
+ [782,872,757,882,535,'借块面团','曲率 · 几何','跟面摊借块面团，照着这件玉器的样子，捏出两个洞。<br>揉扁些，抻长些，总高斯曲率还是 −4π。'],
+ [1090,808,1114,795,584,'拨一下','图的谱理论','把金点换成小珠子，用弹簧连起来。<br>我想听听，这张网能发出哪几个音。'],
+ [500,775,714,744,771,'讲到这一页','数学教育 · 未来','以后给学生讲这一页时，但愿我还记得自己当年卡在哪一行。<br>讲到那儿，别说“显然”。',true]
+];
+const storiesEN=[
+  ['A River Borrowed from a Novel','Web fiction · The River of a Thousand Treasures',
+    'I borrowed a river of a thousand treasures, a few words of Wuhu dialect and a bowl of shrimp roe noodles.<br>The maths can wait. The noodles are best eaten hot.'],
+  ['Pages on the Water','The river · A sense of place',
+    'I’d fish those pages out first.<br>Jade can soak a little longer. The ink won’t wait.'],
+  ['That Extra Line','History of mathematics',
+    'Sometimes I read a mathematician’s biography hoping to find out one small thing.<br>How did they know to draw that extra line?'],
+  ['A Prayer','Religion · Theology',
+    'I wonder if people who speak Mandarin all day switch back to their hometown dialect when they pray alone.'],
+  ['Two Branches','Coarse geometry · The Bruhat–Tits tree of PGL₂',
+    'The tips of two branches almost touch.<br>An ant going from one to the other might have to climb all the way back to the trunk.'],
+  ['From Wuhu to Shanghai','Wuhu · Shanghai',
+    'I went to high school in Wuhu and then to university in Shanghai.<br>In this picture, it’s just a walk across the bridge.'],
+  ['A Familiar Accent','Dialects · Linguistics',
+    'I couldn’t make out what they were saying at the next table.<br>But someone sounded like they came from back home.'],
+  ['The Menu Can Wait','Local food · Places',
+    'I’ll have the shrimp roe noodles. Order something from your hometown and we can share.<br>We haven’t drawn the menu yet, so you can have anything.'],
+  ['The Fish Seal','Operator algebras · Noncommutative geometry',
+    'Stamp the print, then give it a half turn. The fish ends up at the top left.<br>Turn it first, then stamp it. The fish stays at the bottom right.'],
+  ['Berth Zero','Index theory',
+    'The berths start at zero and go on forever. Every one is taken.<br>Move each boat to the next higher number and berth zero is free.'],
+  ['Before I Could Stir','Chemistry Olympiad · Partial differential equations',
+    'A drop of reagent falls into the beaker. The reaction starts before I can stir it in.<br>My interest in partial differential equations goes back to high school chemistry.'],
+  ['A Bit of Dough','Curvature · Geometry',
+    'Borrow some dough from the noodle stall and shape it like this piece of jade, with two holes.<br>Flatten it a little or stretch it out. The total Gaussian curvature is still −4π.'],
+  ['Give It a Pluck','Spectral graph theory',
+    'Replace the gold dots with little beads and join them with springs.<br>I’d like to hear what notes this net can play.'],
+  ['When I Teach This Page','Mathematics education · Looking ahead',
+    'When I teach this page one day, I hope I remember which line stumped me.<br>When I get there, I hope I don’t say “obviously.”']
+];
+const reader=$('reader'), guide=$('guide'), printSheet=$('print'), stamp=$('stamp'), turn=$('turn'), reset=$('clear'), both=$('both'), explore=$('explore'), lens=$('lens');
+let flipped=false, sealedAt=null, motion=null, exploring=false, active=0, isChinese=true;
+const tr=(zh,en)=>isChinese?zh:en;
+const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const label=(el,zh,en)=>el.setAttribute('aria-label',tr(zh,en));
+function wordsAt(i){return isChinese?secrets[i].slice(5,8):storiesEN[i]}
+function tell(){
+  const [title,topic,text]=wordsAt(active);
+  $('kind').textContent=topic;
+  $('subject').textContent=title;
+  $('words').innerHTML=text;
+  $('count').textContent=(active+1)+' / '+secrets.length;
 }
-for(const btn of buttons) btn.addEventListener('click',()=>choose(btn));
-function openReader(){
-  $('largeArt').src=$('painting').src;
-  $('layout').classList.remove('is-large');
-  $('zoom').setAttribute('aria-pressed','false');
-  choose(buttons[0]);
-  reader.showModal();
-  reader.scrollTop=0;
+function showPoint(n){
+  active=(n+secrets.length)%secrets.length;
+  const [,,cx,cy,span,,,,inverted]=secrets[active];
+  const w=1448,h=1086,sw=span,sh=sw/2.08,left=Math.max(0,Math.min(w-sw,cx-sw/2)),top=Math.max(0,Math.min(h-sh,cy-sh/2));
+  lens.style.width=100*w/sw+'%';lens.style.left=-100*left/sw+'%';lens.style.top=-100*top/sh+'%';
+  $('window').classList.toggle('turn',!!inverted);
+  tell();if(!guide.open)guide.showModal();guide.scrollTop=0;
 }
-$('zoom').onclick=()=>{
-  const big=$('layout').classList.toggle('is-large');
-  $('zoom').setAttribute('aria-pressed',String(big));
-  reader.scrollTop=0;
-};
-$('openArt').onclick=$('inspect').onclick=openReader;
-$('dismiss').onclick=()=>reader.close();
-reader.addEventListener('click',e=>{
-  const b=reader.getBoundingClientRect();
-  if(e.target===reader && (e.clientX<b.left || e.clientY<b.top || e.clientX>b.right || e.clientY>b.bottom)) reader.close();
+const points=secrets.map(([x,y],i)=>{
+  const point=document.createElement('button');point.className='dot';point.hidden=true;
+  point.style.left=(100*x/1448)+'%';point.style.top=(100*y/1086)+'%';
+  point.setAttribute('aria-haspopup','dialog');point.setAttribute('aria-controls','guide');
+  point.onclick=()=>{finish();showPoint(i)};
+  printSheet.append(point);return point;
 });
+function refreshFerry(){
+  printSheet.classList.toggle('turn',flipped);
+  const has=sealedAt!==null, comparing=!$('compare').hidden;
+  reset.disabled=!flipped&&!has;stamp.disabled=has;
+  $('caption').textContent=!has ? (flipped?tr('船成了讲台。试试在右下角钤印。','The boat is now a classroom. Try stamping the bottom right corner.'):tr('转半圈，看看江里的倒影。','Give the print a half turn and look at the reflection.'))
+  :flipped?(sealedAt?tr('先转画，后钤印。鱼在右下角。','Turn, then stamp. The fish is at the bottom right.'):tr('先钤印，后转画。鱼在左上角。','Stamp, then turn. The fish is at the top left.'))
+  :(sealedAt?tr('船回来了，鱼印在左上角。','The boat is back. The fish seal is at the top left.'):tr('鱼印落在右下角。转半圈，看看它游到哪里。','The fish is at the bottom right. Turn the print to see where it swims.'));
+  both.querySelector('span').textContent=comparing?tr('回到画中','Back to the print'):tr('两印对照','Compare seals');
+  explore.querySelector('span').textContent=exploring?tr('收起','Hide markers'):tr('寻宝','Find stories');
+  $('compare').querySelectorAll('figure').forEach((fig,i)=>{
+    fig.querySelector('img').alt=i?tr('鱼印在右下角','Fish seal at the bottom right'):tr('鱼印在左上角','Fish seal at the top left');
+    fig.querySelector('figcaption').textContent=i?tr('先转画，后钤印','Turn, then stamp'):tr('先钤印，后转画','Stamp, then turn');
+  });
+}
+function language(zh){
+  isChinese=zh;
+  document.documentElement.lang=zh?'zh-CN':'en';
+  document.title=tr('程祎 · 华东师范大学','Cheng yi · East China Normal University');
+  document.querySelector('meta[name="author"]').content=tr('程祎','Cheng yi');
+  document.querySelectorAll('.switch').forEach(btn=>btn.textContent=tr('English','中文'));
+  label($('openArt'),'打开互动版画《千宝渡》','Open the interactive print Thousand Treasures Ferry');
+  $('painting').alt=$('art').alt=tr('千宝河从远山流过书阁和面摊。少年在船上读书，水中倒映着未来的他，正把双孔曲面画成星图与游鱼。','A young man reads in a boat. In the water below, his older self teaches as a surface with two holes turns into a graph and a school of fish.');
+  label(document.querySelector('header nav'),'导航','Navigation');
+  label($('stage'),'可转动的版画','Rotating print');
+  label($('compare'),'两种次序的结果','Two orders of stamping and turning');
+  label($('dismiss'),'关闭版画','Close print');
+  label($('close'),'合上故事','Close story');
+  label($('storyNav'),'画中故事','Stories in the print');
+  points.forEach((point,i)=>{point.title=wordsAt(i)[0];point.setAttribute('aria-label',point.title)});
+  refreshFerry();if(guide.open)tell();
+}
+function toggleLanguage(){
+  language(!isChinese);
+  try{localStorage.setItem('chengyi-lang',isChinese?'zh':'en')}catch{}
+}
+for(const button of document.querySelectorAll('#lang,.switch'))button.onclick=toggleLanguage;
+function finish(){if(motion){motion.finish();motion=null}}
+function addSeal(sheet,opposite){
+  const sign=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  sign.setAttribute('viewBox','0 0 80 80');
+  sign.setAttribute('class','seal'+(opposite?' opposite':''));
+  sign.setAttribute('aria-hidden','true');
+  sign.innerHTML='<use href="#fish"></use>';sheet.append(sign);return sign;
+}
+turn.onclick=()=>{
+  finish();const a=flipped?180:0;flipped=!flipped;refreshFerry();
+  if(!reduced()&&printSheet.animate)motion=printSheet.animate([
+    {transform:'rotate('+a+'deg)'},{transform:'rotate('+(a+90)+'deg) scale(.68)'},{transform:'rotate('+(a+180)+'deg)'}
+  ],{duration:790,easing:'cubic-bezier(.48,0,.22,1)'});
+};
+stamp.onclick=()=>{
+  finish();if(sealedAt!==null)return;sealedAt=flipped;
+  const s=addSeal(printSheet,sealedAt);refreshFerry();
+  if(!reduced()&&s.animate)s.animate([{opacity:0,scale:1.8},{opacity:1,scale:.91,offset:.72},{scale:1}],{duration:310,easing:'ease-out'});
+};
+reset.onclick=()=>{finish();printSheet.querySelector('.seal')?.remove();flipped=false;sealedAt=null;refreshFerry()};
+function treasureMode(on){
+  exploring=on;explore.setAttribute('aria-pressed',String(on));
+  points.forEach(p=>p.hidden=!on);
+  $('caption').hidden=on;$('guideHint').hidden=!on;
+  $('stamp').hidden=on;$('clear').hidden=on;$('walk').hidden=!on;refreshFerry();
+}
+function compareMode(on){
+  finish();explore.hidden=on;
+  if(on&&!$('compare').children.length){
+    for(const flipFirst of [false,true]){
+      const fig=document.createElement('figure'),sheet=document.createElement('div'),title=document.createElement('figcaption');
+      sheet.className='sheet turn';const img=$('art').cloneNode(false);img.removeAttribute('id');
+      sheet.append(img);addSeal(sheet,flipFirst);
+      fig.append(sheet,title);$('compare').append(fig);
+    }
+  }
+  $('stage').hidden=$('controls').hidden=on;$('legend').hidden=$('compare').hidden=!on;
+  both.setAttribute('aria-expanded',String(on));refreshFerry();
+}
+both.onclick=()=>compareMode($('compare').hidden);
+explore.onclick=()=>{finish();treasureMode(!exploring)};
+$('walk').onclick=()=>{finish();showPoint(0)};
+$('prev').onclick=()=>showPoint(active-1);
+$('next').onclick=()=>showPoint(active+1);
+$('close').onclick=()=>guide.close();
+guide.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPoint(active+(e.key==='ArrowLeft'?-1:1))}
+});
+function openReader(treasures){
+  if(!$('art').hasAttribute('src'))$('detail').src=$('art').src=$('painting').src;
+  compareMode(false);reset.onclick();treasureMode(treasures);
+  reader.showModal();reader.scrollTop=0;
+}
+$('openArt').onclick=()=>openReader(false);
+$('inspect').onclick=()=>openReader(true);
+$('dismiss').onclick=()=>reader.close();
+for(const dialog of [guide,reader]){
+  dialog.addEventListener('click',e=>{
+    const b=dialog.getBoundingClientRect();
+    if(e.target===dialog&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))dialog.close();
+  });
+}
+let firstChinese=true;
+try{firstChinese=localStorage.getItem('chengyi-lang')!=='en'}catch{}
+language(firstChinese);
 </script>
 </body>
 </html>
